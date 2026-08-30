@@ -1,0 +1,231 @@
+:root {
+  --ink: #14251f;
+  --paper: #f6f3ec;
+  --line: #d8d2c4;
+  --moss: #2f5d50;
+  --moss-dark: #1e3f36;
+  --clay: #c76b3f;
+  --muted: #6b7370;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 64px 24px;
+  background: var(--paper);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+}
+
+.heading {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 48px;
+}
+
+.heading .eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clay);
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.heading h1 {
+  font-size: 34px;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.heading p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.plans {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 28px;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 36px 30px;
+  width: 100%;
+  max-width: 350px;
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.card .tagline {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.card .price {
+  font-size: 34px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+}
+
+.card .price span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.card .price-sub {
+  margin: 0 0 24px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  flex-grow: 1;
+}
+
+.card ul li {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.card ul li:first-child {
+  border-top: none;
+}
+
+.card ul li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--moss);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.card button {
+  width: 100%;
+  padding: 13px 18px;
+  background: var(--moss);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.15s ease;
+}
+
+.card button:hover {
+  background: var(--moss-dark);
+  transform: translateY(-1px);
+}
+
+/* Pro plan — highlighted (badge + colour + a touch more depth; no permanent
+   scale, so the hover scale effect stays consistent across all three cards) */
+.card.featured {
+  background: var(--moss);
+  color: #fdfaf3;
+  border-color: var(--moss-dark);
+  box-shadow: 0 12px 28px -14px rgba(30, 63, 54, 0.55);
+  z-index: 1;
+}
+
+.card.featured:hover {
+  box-shadow: 0 16px 34px -12px rgba(30, 63, 54, 0.6);
+}
+
+.card.featured .tagline,
+.card.featured .price span,
+.card.featured .price-sub {
+  color: #cfe3dc;
+}
+
+.card.featured ul li {
+  border-top-color: rgba(255,255,255,0.18);
+}
+
+.card.featured ul li::before {
+  background: var(--clay);
+}
+
+.card.featured button {
+  background: var(--clay);
+}
+
+.card.featured button:hover {
+  background: #a95930;
+}
+
+.badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--clay);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ----- Responsive: screens wider than 768px keep the 3-column row above.
+   768px and narrower switch to a single stacked column. ----- */
+@media (max-width: 768px) {
+  body {
+    padding: 40px 16px;
+  }
+
+  .plans {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .card {
+    max-width: 100%;
+  }
+
+  .card:hover {
+    /* keep hover subtle on full-width mobile cards so they never overflow */
+    transform: scale(1.02);
+  }
+}
